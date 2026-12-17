@@ -9,4 +9,6 @@ public interface SecureState {
     List<Object> getActionHistory();
 
     String doAction(String action, String ...arguments);
+
+    String doControl(String[] arguments);
 }

@@ -2,7 +2,6 @@ package ru.yandex.practicum;
 
 import ru.yandex.practicum.impl.SecureStateImpl;
 
-import java.util.Map;
 import java.util.Scanner;
 
 public class SecureSchool {
@@ -12,7 +11,7 @@ public class SecureSchool {
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        String command = "X";
+        String command = "";
         do {
             showState();
             if (currentUser == null) {
@@ -24,8 +23,8 @@ public class SecureSchool {
                     currentUser = null;
                 }
             }
-        } while (command.equals("X"));
-        showHistory();
+        } while (!"X".equals(command));
+//        showHistory();
     }
 
     private static String showMenu() {
@@ -47,10 +46,20 @@ public class SecureSchool {
         if (command != null) {
             String[] commandParts = command.toUpperCase().split(" ");
             switch (commandParts[0]) {
+                case "#":
+                    showControlMenu();
+                    break;
                 case "L":
+                    if (commandParts.length >= 2) {
+                        System.out.println("Too many arguments");
+                        command = null;
+                    }
+                    break;
                 case "J":
                 case "Q":
                 case "H":
+                    showHistory();
+                    break;
                 case "X":
                     if (commandParts.length > 1) {
                         System.out.println("Too many arguments");
@@ -64,7 +73,7 @@ public class SecureSchool {
                     } else {
                         try {
                             int area = Integer.parseInt(commandParts[1]);
-                            if (area > 1 && area <= 3) {
+                            if (area >= 1 && area <= 3) {
                                 if (commandParts.length > 2) {
                                     System.out.println("Too many arguments");
                                     command = null;
@@ -104,6 +113,9 @@ public class SecureSchool {
         System.out.println("Введите пароль:");
         String password = scanner.nextLine();
         currentUser = state.doAction("login", login, password);
+        if (currentUser == null) {
+            System.out.println("Неверный логин или пароль");
+        }
     }
 
     private static void showState() {
@@ -118,6 +130,54 @@ public class SecureSchool {
         System.out.println("-- [ DAILY HISTORY ] --");
         for(Object action:  state.getActionHistory()){
             System.out.println(action);
+        }
+    }
+
+    private static void showControlMenu() {
+        while (true) {
+            System.out.println("** [ Control Menu ] **");
+            System.out.println("1) Add Invitation <login>");
+            System.out.println("2) Remove Invitation <login>");
+            System.out.println("3) Move user <login> <area: school|cabin|room|class_A|class_B|class_C|class_D>");
+            System.out.println("4) Clear user locations <login>");
+            System.out.println("5) Give mark <login> <mark>");
+            System.out.println("6) Exit control menu");
+
+            String command = scanner.nextLine();
+            if (!command.isBlank()) {
+                String[] commandParts = command.split(" ");
+                switch (commandParts[0]) {
+                    case "1":
+                    case "2":
+                    case "4":
+                        if (commandParts.length != 2) {
+                            System.out.println("Invalid number of arguments");
+                            continue;
+                        }
+                        System.out.println(state.doControl(commandParts));
+                        showState();
+                        break;
+                    case "3":
+                    case "5":
+                        if (commandParts.length != 3) {
+                            System.out.println("Invalid number of arguments");
+                            continue;
+                        }
+                        System.out.println(state.doControl(commandParts));
+                        showState();
+                        break;
+                    case "6":
+                        if (commandParts.length != 1) {
+                            System.out.println("Invalid number of arguments");
+                            break;
+                        }
+                        return;
+                    default:
+                        System.out.println("Invalid argument");
+                }
+            } else {
+                System.out.println("The command can't be empty");
+            }
         }
     }
 

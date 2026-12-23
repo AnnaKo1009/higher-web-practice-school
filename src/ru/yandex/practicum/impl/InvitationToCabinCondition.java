@@ -7,11 +7,8 @@ public class InvitationToCabinCondition implements Condition {
 
     @Override
     public boolean isSatisfied(ActionContext context) {
-        for (String userLogin : context.getInvitations()) {
-            if (context.getUser().getLogin().equals(userLogin)) {
-                return true;
-            }
-        }
-        return false;
+        return context.getInvitations() != null
+                && context.getUser() != null
+                && context.getInvitations().contains(context.getUser().getLogin());
     }
 }

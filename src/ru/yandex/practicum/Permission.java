@@ -2,8 +2,10 @@ package ru.yandex.practicum;
 
 public interface Permission {
 
-    public PermissionTypes getPermissionType();
+    PermissionTypes getPermissionType();
 
-    public boolean isAllowed(ActionContext context);
+    boolean isAllowed(ActionContext context);
+
+    boolean covers(PermissionTypes required);
 
 }

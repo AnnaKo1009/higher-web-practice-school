@@ -1,6 +1,5 @@
 package ru.yandex.practicum;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -9,12 +8,18 @@ public class ActionContext {
     private final List<User> allUsers;
     private final Areas targetArea;
     private final Set<String> invitations;
+    private final User targetUser;
 
     public ActionContext(User user, List<User> allUsers, Areas targetArea, Set<String> invitations) {
+        this(user, allUsers, targetArea, invitations, null);
+    }
+
+    public ActionContext(User user, List<User> allUsers, Areas targetArea, Set<String> invitations, User targetUser) {
         this.user = user;
         this.allUsers = allUsers;
         this.targetArea = targetArea;
         this.invitations = invitations;
+        this.targetUser = targetUser;
     }
 
     public User getUser() {
@@ -31,6 +36,10 @@ public class ActionContext {
 
     public Set<String> getInvitations() {
         return invitations;
+    }
+
+    public User getTargetUser() {
+        return targetUser;
     }
 
 }

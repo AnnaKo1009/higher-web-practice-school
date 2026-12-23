@@ -2,7 +2,7 @@ package ru.yandex.practicum.impl;
 
 import ru.yandex.practicum.*;
 
-public class TeacherInClassCondition implements Condition {
+public class TeacherInSameAreaCondition implements Condition {
 
     @Override
     public boolean isSatisfied(ActionContext context) {

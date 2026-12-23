@@ -5,12 +5,11 @@ import ru.yandex.practicum.Condition;
 import ru.yandex.practicum.Permission;
 import ru.yandex.practicum.PermissionTypes;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public abstract class AbstractPermission implements Permission {
-    protected PermissionTypes type;
-    protected List<Condition> conditions = new ArrayList<>();
+    private final PermissionTypes type;
+    private final List<Condition> conditions;
 
     protected AbstractPermission(PermissionTypes type, List<Condition> conditions) {
         this.type = type;
@@ -36,5 +35,16 @@ public abstract class AbstractPermission implements Permission {
         return true;
     }
 
+    @Override
+    public boolean covers(PermissionTypes required) {
+        if (required == null) {
+            return false;
+        }
+        if (type == required) {
+            return true;
+        }
+         return required.name().startsWith(type.name() + "_");
+
+    }
 
 }

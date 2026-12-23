@@ -18,13 +18,14 @@ public class SecureSchool {
                 showLogin();
             } else {
                 command = showMenu();
-                state.doAction(currentUser, command.split(" "));
-                if(command.equals("Q")){
-                    currentUser = null;
+                if (command != null) {
+                    state.doAction(currentUser, command.split(" "));
+                    if(command.equalsIgnoreCase("Q")){
+                        currentUser = null;
+                    }
                 }
             }
-        } while (!"X".equals(command));
-//        showHistory();
+        } while (!"X".equalsIgnoreCase(command));
     }
 
     private static String showMenu() {
@@ -34,6 +35,7 @@ public class SecureSchool {
         System.out.println("     3) Teachers Room");
         System.out.println("     4) Class A, B, C, or D");
         System.out.println("L) Leave area");
+        System.out.println("M) Give mark <student> <mark>");
         System.out.println("J) Watch journal");
         System.out.println("H) Show action history");
         System.out.println("Q) Logout");
@@ -46,25 +48,36 @@ public class SecureSchool {
         if (command != null) {
             String[] commandParts = command.toUpperCase().split(" ");
             switch (commandParts[0]) {
-                case "#":
-                    showControlMenu();
-                    break;
                 case "L":
                     if (commandParts.length >= 2) {
                         System.out.println("Too many arguments");
                         command = null;
                     }
                     break;
-                case "J":
-                case "Q":
-                case "H":
-                    showHistory();
+                case "M":
+                    if (commandParts.length != 3) {
+                        System.out.println("Wrong number of arguments");
+                        command = null;
+                    }
                     break;
+                case "J":
                 case "X":
                     if (commandParts.length > 1) {
                         System.out.println("Too many arguments");
                         command = null;
                     }
+                    break;
+                case "Q":
+                    if (commandParts.length > 1) {
+                        System.out.println("Too many arguments");
+                        command = null;
+                    } else {
+                        System.out.println("Выход из аккаунта");
+                    }
+                    break;
+                case "H":
+                    showHistory();
+                    command = null;
                     break;
                 case "E":
                     if(commandParts.length < 2){
@@ -99,6 +112,7 @@ public class SecureSchool {
                     }
                     break;
                 default:
+                    System.out.println("Неизвестная команда, попробуйте снова...");
                     command = null;
             }
         } else {
@@ -110,6 +124,12 @@ public class SecureSchool {
     private static void showLogin() {
         System.out.println("Введите логин:");
         String login = scanner.nextLine();
+
+        if ("#".equals(login.trim())) {
+            showControlMenu();
+            return;
+        }
+
         System.out.println("Введите пароль:");
         String password = scanner.nextLine();
         currentUser = state.doAction("login", login, password);

@@ -13,16 +13,20 @@ public class SecureStateImpl implements SecureState {
     private final Map<String, String> parentToStudent = new HashMap<>();
     private final Set<String> invitations = new HashSet<>();
     private final List<String> actionHistory = new ArrayList<>();
+    private final Map<String, Set<Areas>> studentSchedule = new HashMap<>();
 
     private final Authorizer authorizer;
     private final Authenticator authenticator;
     private final SchoolControlImpl control;
     private final ActionHandler actionHandler;
     private final Journal journal;
+    private final ConditionRules conditionRules;
 
     public SecureStateImpl() {
         initRoles();
         initFamilyRelations();
+        initSchedule();
+        conditionRules = new ConditionRules(parentToStudent, studentSchedule);
         initPasswords();
         initUsers();
         initPermissions();
@@ -116,6 +120,10 @@ public class SecureStateImpl implements SecureState {
         }
     }
 
+    private void initSchedule() {
+        studentSchedule.put("roo", Set.of(Areas.CLASS_A, Areas.CLASS_C, Areas.CLASS_D));
+    }
+
     private Role findRole(Roles roleName) {
         for (Role role : roles) {
             if (role.getName() == roleName) {
@@ -158,7 +166,7 @@ public class SecureStateImpl implements SecureState {
                 String permissionResultString = permissionString.replace("?", "");
                 PermissionTypes type = PermissionTypes.valueOf(permissionResultString);
 
-                List<Condition> conditions = ConditionRules.getConditions(role.getName(), type, parentToStudent);
+                List<Condition> conditions = conditionRules.getConditions(role.getName(), type);
                 if (isConditionInStr && conditions.isEmpty()) {
                     throw new IllegalStateException(
                             "Право " + type + " для роли " + role.getName()

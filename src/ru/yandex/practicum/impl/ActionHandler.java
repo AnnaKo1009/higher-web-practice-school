@@ -141,7 +141,7 @@ public class ActionHandler {
             return;
         }
 
-        Integer mark = parseMark(arguments[2]);
+        Integer mark = journal.parseMark(arguments[2]);
         if (mark == null || !journal.addMark(student.getLogin(), mark)) {
             System.out.println("Оценка должна быть числом от 1 до 5");
             log(user, "ошибка выставления оценки: некорректное значение " + arguments[2]);
@@ -229,14 +229,4 @@ public class ActionHandler {
         }
         return null;
     }
-
-    private Integer parseMark(String mark) {
-        try {
-            return Integer.parseInt(mark.trim());
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-
 }

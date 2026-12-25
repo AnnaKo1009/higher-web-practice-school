@@ -34,4 +34,12 @@ public class Journal {
     public boolean isEmpty() {
         return marksByStudent.isEmpty();
     }
+
+    public Integer parseMark(String mark) {
+        try {
+            return Integer.parseInt(mark.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
 }

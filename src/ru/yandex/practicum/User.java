@@ -29,7 +29,7 @@ public class User {
     }
 
     public Set<Role> getRoles() {
-        return userRoles;
+        return Set.copyOf(userRoles);
     }
 
     public Areas getLocation() {

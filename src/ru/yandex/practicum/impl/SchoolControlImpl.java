@@ -118,7 +118,7 @@ public class SchoolControlImpl {
         if (!userToGiveMark.hasRole(Roles.STUDENT)) {
             return "Ошибка выставления оценки: пользователь не является учеником";
         }
-        Integer mark = getMarkFromStr(markStr);
+        Integer mark = journal.parseMark(markStr);
             if (mark == null || !journal.addMark(userToGiveMark.getLogin(), mark)) {
                 return "Ошибка выставления оценки: введенное значение некорректно, только цифры от 1 до 5";
             }
@@ -136,14 +136,6 @@ public class SchoolControlImpl {
            }
        }
        return null;
-    }
-
-    public Integer getMarkFromStr(String str) {
-        try {
-            return Integer.parseInt(str.trim());
-        } catch (NumberFormatException e){
-            return null;
-        }
     }
 
 }
